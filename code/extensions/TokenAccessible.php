@@ -12,10 +12,10 @@ namespace nyeholt {
     use SilverStripe\Core\Injector\Injector;
     use SilverStripe\Forms\FieldList;
     use SilverStripe\Forms\ReadonlyField;
-    use SilverStripe\ORM\DataExtension;
+    use SilverStripe\Core\Extension;
     use SilverStripe\Security\RandomGenerator;
 
-    class TokenAccessible extends DataExtension
+    class TokenAccessible extends Extension
     {
 
         private $authToken = null;

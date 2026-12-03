@@ -106,7 +106,7 @@ namespace nyeholt {
 
                 $response = $this->handleService($request);
                 $this->prepareResponse($response);
-                if (self::has_curr()) {
+                if (self::curr() !== null) {
                     $this->afterHandleRequest();
                 }
 
