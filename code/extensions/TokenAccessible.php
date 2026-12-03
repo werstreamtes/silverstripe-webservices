@@ -8,6 +8,7 @@
 
 namespace nyeholt {
 
+    use SilverStripe\Control\Controller;
     use SilverStripe\Control\HTTPRequest;
     use SilverStripe\Core\Injector\Injector;
     use SilverStripe\Forms\FieldList;
@@ -62,8 +63,10 @@ namespace nyeholt {
 
         public function onAfterWrite()
         {
-            $request = Injector::inst()->get(HTTPRequest::class);
-            if ($this->authToken) {
+            // Silverstripe 6 only registers the HTTPRequest service while handling an HTTP
+            // request; sake (CLI) has none, so Member writes from tasks must not fail here.
+            $request = Controller::curr()?->getRequest();
+            if ($this->authToken && $request && $request->hasSession()) {
                 // store the new token so it can be displayed later
                 $request->getSession()->set('member_auth_token_' . $this->owner->ID, $this->authToken);
             }
